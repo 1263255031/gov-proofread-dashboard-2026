@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>政务审校年度跑测可视化看板</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--muted:#64748b;--line:#dbe4f0;--blue:#1f77b4;--red:#d62728;--green:#2ca02c;--gold:#d99400;--purple:#6956c9;--shadow:0 10px 28px rgba(35,60,100,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif;font-size:16px} .wrap{max-width:1440px;margin:auto;padding:26px 28px 52px}
+.hero{background:linear-gradient(135deg,#0d2a55,#1c5aa6);color:#fff;border-radius:22px;padding:30px 34px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:24px;align-items:flex-end}.hero h1{margin:0 0 8px;font-size:32px;letter-spacing:.5px}.hero p{margin:0;color:#dbeafe;line-height:1.6}.hero .stamp{text-align:right;font-size:13px;color:#cfe2ff;line-height:1.7}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.toolbar label{font-weight:700;color:var(--muted)}select{border:1px solid #cbd7e6;background:#fff;border-radius:10px;padding:10px 36px 10px 12px;font-size:15px;color:var(--ink)}button{border:0;border-radius:10px;padding:10px 15px;background:#e5effb;color:#164e87;font-weight:700;cursor:pointer}button.active{background:#1769aa;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{background:var(--card);border:1px solid #e7edf5;border-radius:16px;padding:18px;box-shadow:var(--shadow)}.card .name{font-weight:700;color:var(--muted);font-size:14px}.card .big{font-size:30px;font-weight:800;margin:7px 0}.card .sub{color:var(--muted);font-size:13px}.rank{display:inline-block;margin-top:9px;background:#edf5ff;color:#1d5d98;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px}.panel{background:var(--card);border:1px solid #e7edf5;border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel h2{margin:0 0 5px;font-size:20px}.panel .hint{color:var(--muted);font-size:13px;margin-bottom:12px}.wide{grid-column:1/-1}.chart{width:100%;overflow:auto}.chart svg{min-width:640px;width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:12px;height:12px;border-radius:50%;display:inline-block}.table-wrap{overflow:auto}.data-table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}.data-table th,.data-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table th{background:#f4f8fd;color:#48627e}.data-table tr:hover{background:#f8fbff}.positive{color:#16834c;font-weight:700}.note{background:#fff9e8;border:1px solid #f5d98a;color:#765400;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:14px;margin-top:18px}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:640px){.wrap{padding:14px}.hero{padding:22px;display:block}.hero h1{font-size:25px}.hero .stamp{text-align:left;margin-top:12px}.cards{grid-template-columns:repeat(2,1fr)}.card .big{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero"><div><h1>政务审校年度跑测可视化看板</h1><p>整体三指标、五维能力与竞品对比一体化查看</p></div><div class="stamp">数据基准：2026政务F1值(3).xlsx<br>主表加权口径｜不含字词、语法错误</div></section>
+  <div class="toolbar"><label>查看产品</label><select id="product"></select><label>查看月份</label><select id="month"></select><button class="active" data-view="overall">整体指标</button><button data-view="dims">五维能力</button><button data-view="compare">产品对比</button></div>
+  <section id="cards" class="cards"></section>
+  <section class="grid">
+    <article class="panel wide" id="overallPanel"><h2 id="overallTitle">整体三指标趋势</h2><div class="hint">选择产品后查看正确率、召回率和 F1 的月度变化。缺失月份保持断线，不做补点。</div><div class="chart" id="overallChart"></div><div class="legend"><span><i class="swatch" style="background:#1f77b4"></i>F1</span><span><i class="swatch" style="background:#d62728"></i>正确率</span><span><i class="swatch" style="background:#2ca02c"></i>召回率</span></div></article>
+    <article class="panel" id="dimsPanel"><h2 id="dimsTitle">五维分类 F1</h2><div class="hint">查看所选产品在五个能力维度上的月度变化。</div><div class="chart" id="dimsChart"></div><div class="legend" id="dimsLegend"></div></article>
+    <article class="panel" id="comparePanel"><h2>同月产品 F1 对比</h2><div class="hint">当前月份各产品整体加权 F1。点击月份筛选可切换。</div><div class="chart" id="compareChart"></div></article>
+    <article class="panel wide"><h2>当前月份数值明细</h2><div class="hint">数值直接来自主表，百分比显示保留两位小数。</div><div class="table-wrap"><table class="data-table" id="table"></table></div></article>
+  </section>
+  <div class="note"><b>口径提示</b>　12月方寸更新后整体加权 F1 为50.03%，时效审查 F1 为25.10%。金山公网和 DeepSeek V4 Flash 0731在主表中部分月份缺失，图表按真实数据留空。各月评测集与版本可能存在差异，跨月份比较用于观察阶段性变化。</div>
+</main>
+<script>
+const months=['9月','10月','11月','12月'];
+const products=['金山私网','金山公网','方寸','方正','DeepSeek V4 Flash 0731'];
+const colors={'金山私网':'#1f77b4','金山公网':'#d62728','方寸':'#ed7d31','方正':'#6b5bd2','DeepSeek V4 Flash 0731':'#2ca02c'};
+const metricColors={F1:'#1f77b4',正确率:'#d62728',召回率:'#2ca02c'};
+const dims=['政务知识','政治安全','内容逻辑','时效审查','事实核查'];
+const dimColors={'政务知识':'#ed7d31','政治安全':'#4472c4','内容逻辑':'#a5a5a5','时效审查':'#ffc000','事实核查':'#5b9bd5'};
+const overall={
+'金山私网':{F1:[.4102766,.4953532,.6929135,.6753650],正确率:[.5213064,.6021446,.7359853,.7527377],召回率:[.3822462,.4347101,.6650205,.6507415]},
+'金山公网':{F1:[.608238,.608238,null,.711501],正确率:[.775677,null,null,.724958],召回率:[.527591,null,null,.708186]},
+'方寸':{F1:[.1455828,.4314230,null,.5002708],正确率:[.236956,.432027,null,.5815200],召回率:[.131571,.476046,null,.4516482]},
+'方正':{F1:[.194124,null,null,.309689],正确率:[.538333,null,null,.425281],召回率:[.188820,null,null,.263466]},
+'DeepSeek V4 Flash 0731':{F1:[null,null,null,.5392740],正确率:[null,null,null,.9610252],召回率:[null,null,null,.3926503]}
+};
+const dimensions={
+'金山私网':{'政务知识':[.6165566,.6678322,.7371601,.7833537],'政治安全':[.6134021,.7214171,.8734568,.8761905],'内容逻辑':[.1946565,.3310105,.6629526,.6219178],'时效审查':[.4,.5701754,.7615385,.5176471],'事实核查':[.3629237,.3414072,.5225027,.6099010]},
+'金山公网':{'政务知识':[.7094703,null,null,.8332946],'政治安全':[.6243655,null,null,.9300792],'内容逻辑':[.6761905,null,null,.6247289],'时效审查':[.4927536,null,null,.8148148],'事实核查':[.4826389,null,null,.4908088]},
+'方寸':{'政务知识':[.1710297,.5513950,null,.7041340],'政治安全':[.3618421,.6950355,null,.7983651],'内容逻辑':[.0673759,.3647799,null,.4995287],'时效审查':[0,.1557377,null,.2509506],'事实核查':[.1772939,.4083571,null,.2648810]},
+'方正':{'政务知识':[.2333621,null,null,.6105636],'政治安全':[.3429844,null,null,.4452663],'内容逻辑':[.2406015,null,null,.1577670],'时效审查':[.0740741,null,null,.1636364],'事实核查':[.0737101,null,null,.2183623]},
+'DeepSeek V4 Flash 0731':{'政务知识':[null,null,null,.6816143],'政治安全':[null,null,null,.7850038],'内容逻辑':[null,null,null,.5382060],'时效审查':[null,null,null,.2547170],'事实核查':[null,null,null,.4242424]}
+};
+const $=id=>document.getElementById(id); const pct=v=>v==null?'—':(v*100).toFixed(2)+'%';
+function svgFrame(w=900,h=360){return {w,h,left:65,right:w-22,top:30,bottom:h-58};}
+function lineSvg(series,colors,labels){const {w,h,left,right,top,bottom}=svgFrame(); const xs=labels.map((_,i)=>left+(right-left)*i/(labels.length-1));let s=`<svg viewBox="0 0 ${w} ${h}" role="img">`; for(const p of [0,25,50,75,100]){const y=bottom-(bottom-top)*p/100;s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#e5edf6"/><text x="${left-10}" y="${y+5}" text-anchor="end" font-size="12" fill="#64748b">${p}%</text>`} labels.forEach((m,i)=>s+=`<text x="${xs[i]}" y="${bottom+28}" text-anchor="middle" font-size="13" fill="#64748b">${m}</text>`); Object.entries(series).forEach(([name,vals])=>{const pts=vals.map((v,i)=>v==null?null:[xs[i],bottom-(bottom-top)*v]);let seg=[];pts.forEach(p=>{if(p)seg.push(p);else{if(seg.length>1)s+=`<path d="M${seg.map(q=>q.join(' ')).join(' L')}" fill="none" stroke="${colors[name]}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;seg=[]}});if(seg.length>1)s+=`<path d="M${seg.map(q=>q.join(' ')).join(' L')}" fill="none" stroke="${colors[name]}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;pts.forEach((p,i)=>{if(p)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${colors[name]}" stroke="#fff" stroke-width="2"><title>${name} ${labels[i]} ${pct(vals[i])}</title></circle><text x="${p[0]}" y="${p[1]-10-(name==='正确率'?10:name==='召回率'?-4:0)}" text-anchor="middle" font-size="11" font-weight="700" fill="${colors[name]}" stroke="#fff" stroke-width="3" paint-order="stroke">${pct(vals[i])}</text>`})}); return s+`</svg>`}
+function barSvg(items,colors){const {w,h,left,right,top,bottom}=svgFrame(900,360);const max=1;const step=(right-left)/items.length;let s=`<svg viewBox="0 0 ${w} ${h}">`;for(const p of [0,25,50,75,100]){const y=bottom-(bottom-top)*p/100;s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#e5edf6"/><text x="${left-10}" y="${y+5}" text-anchor="end" font-size="12" fill="#64748b">${p}%</text>`}items.forEach((it,i)=>{const x=left+step*(i+.5)-22;const v=it.value??0;const y=bottom-(bottom-top)*v;const hh=bottom-y;s+=`<rect x="${x}" y="${y}" width="44" height="${hh}" rx="7" fill="${colors[it.name]||'#1f77b4'}"><title>${it.name} ${pct(v)}</title></rect><text x="${x+22}" y="${y-9}" text-anchor="middle" font-size="12" font-weight="700" fill="${colors[it.name]||'#1f77b4'}">${pct(it.value)}</text><text x="${x+22}" y="${bottom+28}" text-anchor="middle" font-size="12" fill="#64748b">${it.name}</text>`});return s+`</svg>`}
+function renderCards(){const m=+$('month').value;const mi=m;const rows=products.map(p=>({p,v:overall[p].F1[mi]})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);$('cards').innerHTML=rows.slice(0,5).map((x,i)=>`<div class="card"><div class="name">${x.p}</div><div class="big" style="color:${colors[x.p]}">${pct(x.v)}</div><div class="sub">${months[mi]}整体加权 F1</div><span class="rank">第${i+1}名</span></div>`).join('')}
+function renderOverall(){const p=$('product').value;$('overallTitle').textContent=p+'整体三指标趋势';$('overallChart').innerHTML=lineSvg(overall[p],metricColors,months)}
+function renderDims(){const p=$('product').value;const series={};const cs={};dims.forEach(d=>{series[d]=dimensions[p][d];cs[d]=dimColors[d]});$('dimsTitle').textContent=p+'五维分类 F1';$('dimsChart').innerHTML=lineSvg(series,cs,months);$('dimsLegend').innerHTML=dims.map(d=>`<span><i class="swatch" style="background:${dimColors[d]}"></i>${d}</span>`).join('')}
+function renderCompare(){const m=+$('month').value;const items=products.map(p=>({name:p,value:overall[p].F1[m]})).filter(x=>x.value!=null);$('compareChart').innerHTML=barSvg(items,colors)}
+function renderTable(){const m=+$('month').value;let h='<thead><tr><th>产品</th><th>正确率</th><th>召回率</th><th>F1</th>'+dims.map(d=>`<th>${d} F1</th>`).join('')+'</tr></thead><tbody>';products.forEach(p=>{h+=`<tr><td style="color:${colors[p]};font-weight:700">${p}</td><td>${pct(overall[p].正确率[m])}</td><td>${pct(overall[p].召回率[m])}</td><td>${pct(overall[p].F1[m])}</td>`+dims.map(d=>`<td>${pct(dimensions[p][d][m])}</td>`).join('')+'</tr>'});$('table').innerHTML=h+'</tbody>'}
+function render(){renderCards();renderOverall();renderDims();renderCompare();renderTable()}
+products.forEach((p,i)=>$('product').insertAdjacentHTML('beforeend',`<option value="${p}" ${i===0?'selected':''}>${p}</option>`));months.forEach((m,i)=>$('month').insertAdjacentHTML('beforeend',`<option value="${i}" ${i===3?'selected':''}>${m}</option>`));$('product').addEventListener('change',render);$('month').addEventListener('change',render);document.querySelectorAll('button[data-view]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('button[data-view]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const v=btn.dataset.view;document.querySelectorAll('.panel').forEach(p=>p.style.display='');if(v==='overall'){ $('dimsPanel').style.display='none';$('comparePanel').style.display='none'} if(v==='dims'){ $('overallPanel').style.display='none';$('comparePanel').style.display='none'} if(v==='compare'){ $('overallPanel').style.display='none';$('dimsPanel').style.display='none'}}));render();
+</script>
+</body></html>
