@@ -14,13 +14,20 @@
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--card);border:1px solid #e7edf5;border-radius:16px;padding:18px;box-shadow:var(--shadow)}.card .name{font-weight:700;color:var(--muted);font-size:14px}.card .big{font-size:30px;font-weight:800;margin:7px 0}.card .sub{color:var(--muted);font-size:13px}
 .data-table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}.table-wrap{overflow:auto}.data-table th,.data-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table th{background:#f4f8fd;color:#48627e}.data-table tr:hover{background:#f8fbff}.note{background:#fff9e8;border:1px solid #f5d98a;color:#765400;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:14px;margin-top:22px}
 @media(max-width:1050px){.mini-grid{grid-template-columns:1fr}}@media(max-width:700px){.wrap{padding:14px}.hero{padding:22px;display:block}.hero h1{font-size:25px}.hero .stamp{text-align:left;margin-top:12px}.metric-grid,.cards{grid-template-columns:1fr}.chart svg{min-width:460px}}
+.tabs{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}.tab-btn{border:1px solid #cbd7e6;background:#fff;color:#48627e;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(35,60,100,.05)}.tab-btn:hover{border-color:#7aa7d8;color:#174f8b}.tab-btn.active{background:#1f5fa9;color:#fff;border-color:#1f5fa9}.tab-panel{display:none}.tab-panel.active{display:block}
 </style>
 </head>
 <body>
 <main class="wrap">
   <section class="hero"><div><h1>政务审校年度跑测可视化看板</h1><p>同月横向对比、产品年度趋势与单月能力明细</p></div><div class="stamp">数据基准：2026政务F1值(3).xlsx<br>主表加权口径｜不含字词、语法错误</div></section>
 
-  <section class="block" id="compareBlock">
+  <nav class="tabs" aria-label="看板模块">
+    <button class="tab-btn active" data-tab="compareBlock">一、同月产品综合对比</button>
+    <button class="tab-btn" data-tab="trendBlock">二、产品年度优化趋势</button>
+    <button class="tab-btn" data-tab="detailBlock">三、单产品单月能力明细</button>
+  </nav>
+
+  <section class="block tab-panel active" id="compareBlock">
     <h2>一、同月产品综合对比</h2>
     <article class="subblock">
       <h3>1. 同月总体指标对比</h3>
@@ -40,7 +47,7 @@
     </article>
   </section>
 
-  <section class="block" id="trendBlock">
+  <section class="block tab-panel" id="trendBlock">
     <h2>二、产品年度优化趋势</h2>
     <div class="section-toolbar"><label>选择产品</label><select id="trendProduct"></select></div>
     <article class="subblock">
@@ -56,7 +63,7 @@
     </article>
   </section>
 
-  <section class="block" id="detailBlock">
+  <section class="block tab-panel" id="detailBlock">
     <h2>三、单产品单月能力明细</h2>
     <div class="section-toolbar"><label>选择产品</label><select id="detailProduct"></select><label>选择月份</label><select id="detailMonth"></select></div>
     <article class="subblock">
@@ -102,6 +109,7 @@ const dimensions={
 
 const $=id=>document.getElementById(id);
 const pct=v=>v==null?'—':(v*100).toFixed(2)+'%';
+document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tab-panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab));}));
 
 function lineSvg(series, palette, labels, width=900, height=320){
   const left=70,right=width-24,top=24,bottom=height-54;
