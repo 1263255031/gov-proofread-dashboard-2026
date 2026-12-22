@@ -128,7 +128,7 @@ function hbarSvg(items,palette,width=900){
 }
 
 function dimPanel(title,series,palette){return '<div class="mini-panel"><h4>'+title+'</h4><div class="chart">'+lineSvg(series,palette,months,760,290)+'</div></div>'}
-function populateSelect(id,values,selected){$(id).innerHTML=values.map((v,i)=>'<option value="'+(typeof v==='number'?v:i)+'">'+(typeof v==='number'?months[v]:v)+'</option>').join('');$(id).value=selected}
+function populateSelect(id,values,selected){$(id).innerHTML=values.map(v=>'<option value="'+v+'">'+(typeof v==='number'?months[v]:v)+'</option>').join('');$(id).value=selected}
 function renderCompare(){
   const mi=+$('compareMonth').value;
   [['compareF1','F1'],['comparePrecision','正确率'],['compareRecall','召回率']].forEach(([id,key])=>{
