@@ -50,12 +50,15 @@
 
 /* Give the selected product's core indicators a full-width, legible four-card grid. */
 #detailSubBlock .detail-top-grid{grid-template-columns:1fr}
-#detailSubBlock #detailCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#detailSubBlock #detailCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 #detailSubBlock #detailCards .card{padding:24px}
 #detailSubBlock #detailCards .big{font-size:38px}
 @media(max-width:700px){
   #trendSubBlock .metric-pair{grid-template-columns:1fr}
   #detailSubBlock #detailCards{grid-template-columns:1fr}
+}
+@media(min-width:701px) and (max-width:1050px){
+  #detailSubBlock #detailCards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -329,7 +332,14 @@ function renderTrend(){
 function renderDetail(){
   const p=$('detailProduct').value,mi=+$('detailMonth').value;
   $('detailTitle').textContent=p+'｜'+months[mi]+'核心指标';
-  const metrics=[['整体F1',rawF1[p].F1[mi],'#1f77b4'],['政务审校标准加权F1',overall[p].F1[mi],'#6956c9'],['准确率',overall[p].准确率[mi],'#d62728'],['召回率',overall[p].召回率[mi],'#2ca02c']];
+  const metrics=[
+    ['整体F1',rawF1[p].F1[mi],'#1f77b4'],
+    ['整体F1对应准确率',rawOverallMetrics[p].准确率[mi],'#d62728'],
+    ['整体F1对应召回率',rawOverallMetrics[p].召回率[mi],'#2ca02c'],
+    ['政务审校标准加权F1',overall[p].F1[mi],'#6956c9'],
+    ['加权F1对应准确率',overall[p].准确率[mi],'#d97706'],
+    ['加权F1对应召回率',overall[p].召回率[mi],'#16803c']
+  ];
   $('detailCards').innerHTML=metrics.map(([name,value,color])=>'<div class="card"><div class="name">'+p+'</div><div class="big" style="color:'+color+'">'+pct(value)+'</div><div class="sub">'+months[mi]+name+'</div></div>').join('');
   $('detailDimsTitle').textContent=p+'｜'+months[mi]+'五维能力（F1 / 准确率 / 召回率）';
   $('detailDimsChart').innerHTML=dimensionMetricSpecs.map(([label,key])=>{
