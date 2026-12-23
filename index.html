@@ -40,6 +40,23 @@
 @media(max-width:700px){
   #compareOverallBlock .metric-pair{grid-template-columns:1fr}
 }
+
+/* Apply the same readable grouping to the second block's overall indicators. */
+#trendSubBlock .metric-pairs{grid-template-columns:1fr;gap:20px}
+#trendSubBlock .metric-pair{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+#trendSubBlock .metric-pair-side{gap:20px}
+#trendSubBlock .metric-pair .mini-panel{padding:18px}
+#trendSubBlock .metric-pair .mini-panel h4{font-size:19px;margin-bottom:10px}
+
+/* Give the selected product's core indicators a full-width, legible four-card grid. */
+#detailSubBlock .detail-top-grid{grid-template-columns:1fr}
+#detailSubBlock #detailCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#detailSubBlock #detailCards .card{padding:24px}
+#detailSubBlock #detailCards .big{font-size:38px}
+@media(max-width:700px){
+  #trendSubBlock .metric-pair{grid-template-columns:1fr}
+  #detailSubBlock #detailCards{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
