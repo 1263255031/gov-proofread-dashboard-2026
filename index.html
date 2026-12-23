@@ -254,7 +254,7 @@ const $=id=>document.getElementById(id);
 const pct=v=>v==null?'—':(v*100).toFixed(2)+'%';
 document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tab-panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab));}));
 
-function lineSvg(series, palette, labels, width=900, height=320){
+function lineSvg(series, palette, labels, width=900, height=320, tooltipMeta=null){
   const left=70,right=width-24,top=24,bottom=height-54;
   const xs=labels.map((_,i)=>left+(right-left)*i/(labels.length-1));
   let s='<svg viewBox="0 0 '+width+' '+height+'" role="img">';
@@ -267,20 +267,20 @@ function lineSvg(series, palette, labels, width=900, height=320){
       for(let j=1;j<pts.length;j++){const a=pts[j-1],b=pts[j],cx=(a[0]+b[0])/2;d+=' C'+cx+' '+a[1]+' '+cx+' '+b[1]+' '+b[0]+' '+b[1]}
       s+='<path d="'+d+'" fill="none" stroke="'+palette[name]+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
     }
-    vals.forEach((v,i)=>{if(v!=null){const p=[xs[i],bottom-(bottom-top)*v];s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+palette[name]+'" stroke="#fff" stroke-width="2"><title>'+name+' '+labels[i]+' '+pct(v)+'</title></circle>'}});
+    vals.forEach((v,i)=>{if(v!=null){const p=[xs[i],bottom-(bottom-top)*v];const product=tooltipMeta&&tooltipMeta.product?tooltipMeta.product:name;const title=tooltipMeta&&tooltipMeta.dimension?'产品：'+product+'&#10;月份：'+labels[i]+'&#10;维度：'+tooltipMeta.dimension+'&#10;数值：'+pct(v):'产品：'+product+'&#10;月份：'+labels[i]+'&#10;数值：'+pct(v);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+palette[name]+'" stroke="#fff" stroke-width="2"><title>'+title+'</title></circle>'}});
   });
   return s+'</svg>';
 }
 
-function hbarSvg(items,palette,width=900){
+function hbarSvg(items,palette,width=900,dimension=null,month=null){
   const row=48, left=190, right=width-28, top=22, bottom=top+items.length*row, height=bottom+42;
   let s='<svg viewBox="0 0 '+width+' '+height+'" role="img">';
   [0,25,50,75,100].forEach(p=>{const x=left+(right-left)*p/100;s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bottom+'" stroke="#e5edf6"/><text x="'+x+'" y="'+(bottom+22)+'" text-anchor="middle" font-size="12" fill="#64748b">'+p+'%</text>'});
-  items.forEach((it,i)=>{const y=top+i*row+8;const value=it.value;const barW=value==null?0:(right-left)*value;const color=palette[it.name]||'#1f77b4';s+='<text x="'+(left-12)+'" y="'+(y+18)+'" text-anchor="end" font-size="13" fill="#475569">'+it.name+'</text>';if(value!=null)s+='<rect x="'+left+'" y="'+y+'" width="'+barW+'" height="28" rx="7" fill="'+color+'"><title>'+it.name+' '+pct(value)+'</title></rect><text x="'+(left+barW+8)+'" y="'+(y+19)+'" font-size="12" font-weight="700" fill="'+color+'">'+pct(value)+'</text>';else s+='<text x="'+(left+8)+'" y="'+(y+19)+'" font-size="12" fill="#94a3b8">—</text>'});
+  items.forEach((it,i)=>{const y=top+i*row+8;const value=it.value;const barW=value==null?0:(right-left)*value;const color=palette[it.name]||'#1f77b4';s+='<text x="'+(left-12)+'" y="'+(y+18)+'" text-anchor="end" font-size="13" fill="#475569">'+it.name+'</text>';if(value!=null){const title=dimension?'产品：'+it.name+'&#10;月份：'+(month||'')+'&#10;维度：'+dimension+'&#10;数值：'+pct(value):'产品：'+it.name+'&#10;月份：'+(month||'')+'&#10;数值：'+pct(value);s+='<rect x="'+left+'" y="'+y+'" width="'+barW+'" height="28" rx="7" fill="'+color+'"><title>'+title+'</title></rect><text x="'+(left+barW+8)+'" y="'+(y+19)+'" font-size="12" font-weight="700" fill="'+color+'">'+pct(value)+'</text>';}else s+='<text x="'+(left+8)+'" y="'+(y+19)+'" font-size="12" fill="#94a3b8">—</text>'});
   return s+'</svg>';
 }
 
-function dimPanel(title,series,palette,labels=months){return '<div class="mini-panel"><h4>'+title+'</h4><div class="chart">'+lineSvg(series,palette,labels,760,290)+'</div></div>'}
+function dimPanel(title,series,palette,labels=months,tooltipMeta=null){return '<div class="mini-panel"><h4>'+title+'</h4><div class="chart">'+lineSvg(series,palette,labels,760,290,tooltipMeta)+'</div></div>'}
 function populateSelect(id,values,selected){$(id).innerHTML=values.map(v=>'<option value="'+v+'">'+(typeof v==='number'?months[v]:v)+'</option>').join('');$(id).value=selected}
 function renderCompare(){
   const mi=+$('compareMonth').value;
@@ -294,7 +294,7 @@ function renderCompare(){
   ];
   compareSets.forEach(([id,field,source])=>{
     const items=products.map(p=>({name:p,value:source[p][field][mi]})).filter(x=>x.value!=null).sort((a,b)=>b.value-a.value);
-    $(id).innerHTML=hbarSvg(items,colors,700);
+    $(id).innerHTML=hbarSvg(items,colors,700,null,months[mi]);
   });
   const compareDimProducts=products.filter(p=>p!=='DeepSeek V4 Flash 0731');
   $('compareLegend').innerHTML=compareDimProducts.map(p=>'<span><i class="swatch" style="background:'+colors[p]+'"></i>'+p+'</span>').join('');
@@ -302,7 +302,7 @@ function renderCompare(){
   dims.forEach(d=>dimensionMetricSpecs.forEach(([label,key])=>{
     const series={};
     compareDimProducts.forEach(p=>series[p]=[dimensionsMetrics[p][d][key][0],dimensionsMetrics[p][d][key][3]]);
-    compareDimPanels.push(dimPanel(d+' '+label,series,colors,compareMonths));
+    compareDimPanels.push(dimPanel(d+' '+label,series,colors,compareMonths,{dimension:d+' '+label}));
   }));
   $('compareDims').innerHTML=compareDimPanels.join('');
 }
@@ -315,18 +315,18 @@ function renderTrend(){
   $('trendWeightedF1Title').textContent=p+'｜政务审校标准下的加权F1';
   $('trendWeightedPrecisionTitle').textContent=p+'｜加权F1对应准确率';
   $('trendWeightedRecallTitle').textContent=p+'｜加权F1对应召回率';
-  $('trendOverallF1').innerHTML=lineSvg({'整体F1':rawF1[p].F1},{'整体F1':'#1f77b4'},months);
-  $('trendOverallPrecision').innerHTML=lineSvg({'整体F1对应准确率':rawOverallMetrics[p].准确率},{'整体F1对应准确率':'#d62728'},months);
-  $('trendOverallRecall').innerHTML=lineSvg({'整体F1对应召回率':rawOverallMetrics[p].召回率},{'整体F1对应召回率':'#2ca02c'},months);
-  $('trendWeightedF1').innerHTML=lineSvg({'加权F1':overall[p].F1},{'加权F1':'#6956c9'},months);
-  $('trendWeightedPrecision').innerHTML=lineSvg({'加权F1对应准确率':overall[p].准确率},{'加权F1对应准确率':'#d62728'},months);
-  $('trendWeightedRecall').innerHTML=lineSvg({'加权F1对应召回率':overall[p].召回率},{'加权F1对应召回率':'#2ca02c'},months);
+  $('trendOverallF1').innerHTML=lineSvg({'整体F1':rawF1[p].F1},{'整体F1':'#1f77b4'},months,900,320,{product:p});
+  $('trendOverallPrecision').innerHTML=lineSvg({'整体F1对应准确率':rawOverallMetrics[p].准确率},{'整体F1对应准确率':'#d62728'},months,900,320,{product:p});
+  $('trendOverallRecall').innerHTML=lineSvg({'整体F1对应召回率':rawOverallMetrics[p].召回率},{'整体F1对应召回率':'#2ca02c'},months,900,320,{product:p});
+  $('trendWeightedF1').innerHTML=lineSvg({'加权F1':overall[p].F1},{'加权F1':'#6956c9'},months,900,320,{product:p});
+  $('trendWeightedPrecision').innerHTML=lineSvg({'加权F1对应准确率':overall[p].准确率},{'加权F1对应准确率':'#d62728'},months,900,320,{product:p});
+  $('trendWeightedRecall').innerHTML=lineSvg({'加权F1对应召回率':overall[p].召回率},{'加权F1对应召回率':'#2ca02c'},months,900,320,{product:p});
   $('trendDimsTitle').textContent=p+'五维能力变化（F1 / 准确率 / 召回率）';
   const trendDimPanels=[];
   dims.forEach(d=>dimensionMetricSpecs.forEach(([label,key])=>{
     const one={};one[label]=dimensionsMetrics[p][d][key];
     const palette={};palette[label]=dimColors[d];
-    trendDimPanels.push(dimPanel(d+' '+label,one,palette));
+    trendDimPanels.push(dimPanel(d+' '+label,one,palette,months,{product:p,dimension:d+' '+label}));
   }));
   $('trendDims').innerHTML=trendDimPanels.join('');
   renderDetail();
@@ -346,7 +346,7 @@ function renderDetail(){
   $('detailDimsTitle').textContent=p+'｜'+months[mi]+'五维能力（F1 / 准确率 / 召回率）';
   $('detailDimsChart').innerHTML=dimensionMetricSpecs.map(([label,key])=>{
     const items=dims.map(d=>({name:d,value:dimensionsMetrics[p][d][key][mi]}));
-    return '<div class="mini-panel"><h4>'+label+'</h4><div class="chart">'+hbarSvg(items,dimColors)+'</div></div>';
+    return '<div class="mini-panel"><h4>'+label+'</h4><div class="chart">'+hbarSvg(items,dimColors,900,label,months[mi])+'</div></div>';
   }).join('');
   $('detailTableTitle').textContent=p+'｜'+months[mi]+'指标明细';
   let h='<thead><tr><th>指标/维度</th><th>F1</th><th>准确率</th><th>召回率</th></tr></thead><tbody>';
