@@ -43,7 +43,7 @@
     </article>
     <article class="subblock">
       <h3>2. 五维能力趋势对比</h3>
-      <div class="hint">每个维度单独成图，横轴为 9—12 月，产品线按同一产品颜色保持一致。</div>
+      <div class="hint">每个维度单独成图，仅保留 9 月与 12 月，产品线按同一产品颜色保持一致。</div>
       <div class="legend" id="compareLegend"></div>
       <div class="mini-grid" id="compareDims"></div>
     </article>
@@ -95,6 +95,7 @@
 
 <script>
 const months=['9月','10月','11月','12月'];
+const compareMonths=['9月','12月'];
 const products=['金山私网','金山公网','方寸','方正','DeepSeek V4 Flash 0731'];
 const colors={'金山私网':'#1f77b4','金山公网':'#d62728','方寸':'#ed7d31','方正':'#6b5bd2','DeepSeek V4 Flash 0731':'#2ca02c'};
 const metricColors={F1:'#1f77b4',准确率:'#d62728',召回率:'#2ca02c'};
@@ -191,7 +192,7 @@ function hbarSvg(items,palette,width=900){
   return s+'</svg>';
 }
 
-function dimPanel(title,series,palette){return '<div class="mini-panel"><h4>'+title+'</h4><div class="chart">'+lineSvg(series,palette,months,760,290)+'</div></div>'}
+function dimPanel(title,series,palette,labels=months){return '<div class="mini-panel"><h4>'+title+'</h4><div class="chart">'+lineSvg(series,palette,labels,760,290)+'</div></div>'}
 function populateSelect(id,values,selected){$(id).innerHTML=values.map(v=>'<option value="'+v+'">'+(typeof v==='number'?months[v]:v)+'</option>').join('');$(id).value=selected}
 function renderCompare(){
   const mi=+$('compareMonth').value;
@@ -201,7 +202,7 @@ function renderCompare(){
     $(id).innerHTML=hbarSvg(items,colors);
   });
   $('compareLegend').innerHTML=products.map(p=>'<span><i class="swatch" style="background:'+colors[p]+'"></i>'+p+'</span>').join('');
-  $('compareDims').innerHTML=dims.map(d=>{const series={};products.forEach(p=>series[p]=dimensions[p][d]);return dimPanel(d+' F1',series,colors)}).join('');
+  $('compareDims').innerHTML=dims.map(d=>{const series={};products.forEach(p=>series[p]=[dimensions[p][d][0],dimensions[p][d][3]]);return dimPanel(d+' F1',series,colors,compareMonths)}).join('');
 }
 function renderTrend(){
   const p=$('trendProduct').value;
@@ -227,7 +228,7 @@ function renderDetail(){
   dims.forEach(d=>{const m=dimensionsMetrics[p][d];h+='<tr><td>'+d+'</td><td>'+pct(m.F1[mi])+'</td><td>'+pct(m.准确率[mi])+'</td><td>'+pct(m.召回率[mi])+'</td></tr>'});
   h+='</tbody>'; $('detailTable').innerHTML=h;
 }
-populateSelect('compareMonth',[0,1,2,3],3);
+populateSelect('compareMonth',[0,3],3);
 populateSelect('trendProduct',products,products[0]);
 populateSelect('detailProduct',products,products[0]);
 populateSelect('detailMonth',[0,1,2,3],3);
