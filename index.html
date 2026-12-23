@@ -274,11 +274,12 @@ function renderCompare(){
     const items=products.map(p=>({name:p,value:source[p][field][mi]})).filter(x=>x.value!=null).sort((a,b)=>b.value-a.value);
     $(id).innerHTML=hbarSvg(items,colors,700);
   });
-  $('compareLegend').innerHTML=products.map(p=>'<span><i class="swatch" style="background:'+colors[p]+'"></i>'+p+'</span>').join('');
+  const compareDimProducts=products.filter(p=>p!=='DeepSeek V4 Flash 0731');
+  $('compareLegend').innerHTML=compareDimProducts.map(p=>'<span><i class="swatch" style="background:'+colors[p]+'"></i>'+p+'</span>').join('');
   const compareDimPanels=[];
   dims.forEach(d=>dimensionMetricSpecs.forEach(([label,key])=>{
     const series={};
-    products.forEach(p=>series[p]=[dimensionsMetrics[p][d][key][0],dimensionsMetrics[p][d][key][3]]);
+    compareDimProducts.forEach(p=>series[p]=[dimensionsMetrics[p][d][key][0],dimensionsMetrics[p][d][key][3]]);
     compareDimPanels.push(dimPanel(d+' '+label,series,colors,compareMonths));
   }));
   $('compareDims').innerHTML=compareDimPanels.join('');
