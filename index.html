@@ -146,7 +146,7 @@ function renderCompare(){
   const mi=+$('compareMonth').value;
   const compareSets=[['compareOverallF1','整体F1',rawF1],['compareWeightedF1','政务审校标准加权F1',overall],['comparePrecision','准确率',overall],['compareRecall','召回率',overall]];
   compareSets.forEach(([id,key,source])=>{
-    const items=products.map(p=>({name:p,value:source[p][key==='整体F1'?'F1':key][mi]})).filter(x=>x.value!=null).sort((a,b)=>b.value-a.value);
+    const items=products.map(p=>({name:p,value:source[p][(key==='整体F1'||key==='政务审校标准加权F1')?'F1':key][mi]})).filter(x=>x.value!=null).sort((a,b)=>b.value-a.value);
     $(id).innerHTML=hbarSvg(items,colors);
   });
   $('compareLegend').innerHTML=products.map(p=>'<span><i class="swatch" style="background:'+colors[p]+'"></i>'+p+'</span>').join('');
