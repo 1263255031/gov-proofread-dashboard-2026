@@ -11,9 +11,9 @@
 .block{margin-top:26px}.block>h2{font-size:26px;margin:0 0 14px;color:#0f2d55}.section-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 16px}.section-toolbar label{font-weight:700;color:var(--muted)}select{border:1px solid #cbd7e6;background:#fff;border-radius:10px;padding:10px 36px 10px 12px;font-size:15px;color:var(--ink)}
 .subblock{background:var(--card);border:1px solid #e7edf5;border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-top:16px}.subblock h3{margin:0 0 5px;font-size:19px}.hint{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.6}
 .metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.mini-panel{border:1px solid #e7edf5;background:#fbfdff;border-radius:14px;padding:14px;min-width:0}.mini-panel h4{margin:0 0 4px;font-size:16px}.chart{width:100%;overflow:auto}.chart svg{min-width:520px;width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:8px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:12px;height:12px;border-radius:50%;display:inline-block}
-.detail-top-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.detail-top-grid>.subblock{margin-top:16px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--card);border:1px solid #e7edf5;border-radius:16px;padding:18px;box-shadow:var(--shadow)}.card .name{font-weight:700;color:var(--muted);font-size:14px}.card .big{font-size:30px;font-weight:800;margin:7px 0}.card .sub{color:var(--muted);font-size:13px}
+.detail-top-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.detail-top-grid>.subblock{margin-top:16px}.metric-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.metric-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-width:0}.metric-pair-side{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;min-width:0}.metric-pair .mini-panel{min-width:0}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--card);border:1px solid #e7edf5;border-radius:16px;padding:18px;box-shadow:var(--shadow)}.card .name{font-weight:700;color:var(--muted);font-size:14px}.card .big{font-size:30px;font-weight:800;margin:7px 0}.card .sub{color:var(--muted);font-size:13px}
 .data-table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}.table-wrap{overflow:auto}.data-table th,.data-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table th{background:#f4f8fd;color:#48627e}.data-table tr:hover{background:#f8fbff}.data-table tr.selected-row{background:#eef6ff;font-weight:700}.note{background:#fff9e8;border:1px solid #f5d98a;color:#765400;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:14px;margin-top:22px}
-@media(max-width:1050px){.mini-grid{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:1fr}#compareDims,#trendDims{grid-template-columns:repeat(2,1fr)}#compareDims .mini-panel,#trendDims .mini-panel,#compareDims .mini-panel:nth-child(n+4),#trendDims .mini-panel:nth-child(n+4){grid-column:span 1}}@media(max-width:700px){.wrap{padding:14px}.hero{padding:22px;display:block}.hero h1{font-size:25px}.hero .stamp{text-align:left;margin-top:12px}.metric-grid,.cards,.mini-grid,#compareDims,#trendDims,.detail-top-grid{grid-template-columns:1fr}.chart svg{min-width:460px}}
+@media(max-width:1050px){.metric-pairs{grid-template-columns:1fr}.metric-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mini-grid{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:1fr}#compareDims,#trendDims{grid-template-columns:repeat(2,1fr)}#compareDims .mini-panel,#trendDims .mini-panel,#compareDims .mini-panel:nth-child(n+4),#trendDims .mini-panel:nth-child(n+4){grid-column:span 1}}@media(max-width:700px){.wrap{padding:14px}.hero{padding:22px;display:block}.hero h1{font-size:25px}.hero .stamp{text-align:left;margin-top:12px}.metric-grid,.cards,.mini-grid,#compareDims,#trendDims,.detail-top-grid,.metric-pair{grid-template-columns:1fr}.chart svg{min-width:460px}}
 #compareDims,#trendDims{grid-template-columns:repeat(6,1fr)}#compareDims .mini-panel,#trendDims .mini-panel{grid-column:span 2}#compareDims .mini-panel:nth-child(n+4),#trendDims .mini-panel:nth-child(n+4){grid-column:span 3}
 .inner-tabs{display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap}.inner-tab-btn{border:1px solid #cbd7e6;background:#fff;color:#48627e;border-radius:10px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer}.inner-tab-btn.active{background:#eaf3ff;color:#175b9d;border-color:#6da8dc}.inner-panel{display:none}.inner-panel.active{display:block}
 .tabs{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}.tab-btn{border:1px solid #cbd7e6;background:#fff;color:#48627e;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(35,60,100,.05)}.tab-btn:hover{border-color:#7aa7d8;color:#174f8b}.tab-btn.active{background:#1f5fa9;color:#fff;border-color:#1f5fa9}.tab-panel{display:none}.tab-panel.active{display:block}
@@ -32,13 +32,31 @@
     <h2>一、竞品效果比对</h2>
     <article class="subblock">
       <h3>1. 同月总体指标对比</h3>
-      <div class="hint">选择月份后，对比各产品的整体F1、政务审校标准下的加权F1、准确率和召回率。缺失数据不补点。准确率（Precision）= 正报数 ÷（正报数 + 误报数）；召回率（Recall）= 正报数 ÷（正报数 + 漏报数）；F1 = 2 × 准确率 × 召回率 ÷（准确率 + 召回率）。</div>
+      <div class="hint">
+        <div>选择月份后，对比各产品的：</div>
+        <div>• 整体 F1，以及对应的准确率、召回率</div>
+        <div>• 政务审校标准下的加权 F1，以及对应的准确率、召回率</div>
+        <div>• 准确率（Precision）= 正报数 ÷（正报数 + 误报数）</div>
+        <div>• 召回率（Recall）= 正报数 ÷（正报数 + 漏报数）</div>
+        <div>• F1 = 2 × 准确率 × 召回率 ÷（准确率 + 召回率）</div>
+        <div>缺失数据不补点。</div>
+      </div>
       <div class="section-toolbar"><label>选择月份</label><select id="compareMonth"></select></div>
-      <div class="metric-grid">
-        <div class="mini-panel"><h4>整体F1</h4><div class="chart" id="compareOverallF1"></div></div>
-        <div class="mini-panel"><h4>政务审校标准下的加权F1</h4><div class="chart" id="compareWeightedF1"></div></div>
-        <div class="mini-panel"><h4>准确率（Precision）</h4><div class="chart" id="comparePrecision"></div></div>
-        <div class="mini-panel"><h4>召回率（Recall）</h4><div class="chart" id="compareRecall"></div></div>
+      <div class="metric-pairs">
+        <div class="metric-pair">
+          <div class="mini-panel"><h4>整体F1</h4><div class="chart" id="compareOverallF1"></div></div>
+          <div class="metric-pair-side">
+            <div class="mini-panel"><h4>整体F1对应准确率</h4><div class="chart" id="compareOverallPrecision"></div></div>
+            <div class="mini-panel"><h4>整体F1对应召回率</h4><div class="chart" id="compareOverallRecall"></div></div>
+          </div>
+        </div>
+        <div class="metric-pair">
+          <div class="mini-panel"><h4>政务审校标准下的加权F1</h4><div class="chart" id="compareWeightedF1"></div></div>
+          <div class="metric-pair-side">
+            <div class="mini-panel"><h4>加权F1对应准确率</h4><div class="chart" id="compareWeightedPrecision"></div></div>
+            <div class="mini-panel"><h4>加权F1对应召回率</h4><div class="chart" id="compareWeightedRecall"></div></div>
+          </div>
+        </div>
       </div>
     </article>
     <article class="subblock">
@@ -58,10 +76,29 @@
     <section class="inner-panel active" id="trendSubBlock">
       <div class="section-toolbar"><label>选择产品</label><select id="trendProduct"></select></div>
       <article class="subblock">
-        <h3 id="trendOverallTitle">整体三指标变化</h3>
-        <div class="hint">查看所选产品9—12月的整体F1、政务审校标准下的加权F1、准确率和召回率。</div>
-        <div class="chart" id="trendOverall"></div>
-        <div class="legend"><span><i class="swatch" style="background:#1f77b4"></i>整体F1</span><span><i class="swatch" style="background:#6956c9"></i>政务审校标准加权F1</span><span><i class="swatch" style="background:#d62728"></i>准确率</span><span><i class="swatch" style="background:#2ca02c"></i>召回率</span></div>
+        <h3 id="trendOverallTitle">整体指标变化</h3>
+        <div class="hint">
+          <div>查看所选产品 9—12 月的两套整体指标：</div>
+          <div>• 整体 F1，以及对应的准确率、召回率</div>
+          <div>• 政务审校标准下的加权 F1，以及对应的准确率、召回率</div>
+          <div>缺失数据不补点。</div>
+        </div>
+        <div class="metric-pairs">
+          <div class="metric-pair">
+            <div class="mini-panel"><h4 id="trendOverallF1Title">整体F1</h4><div class="chart" id="trendOverallF1"></div></div>
+            <div class="metric-pair-side">
+              <div class="mini-panel"><h4 id="trendOverallPrecisionTitle">整体F1对应准确率</h4><div class="chart" id="trendOverallPrecision"></div></div>
+              <div class="mini-panel"><h4 id="trendOverallRecallTitle">整体F1对应召回率</h4><div class="chart" id="trendOverallRecall"></div></div>
+            </div>
+          </div>
+          <div class="metric-pair">
+            <div class="mini-panel"><h4 id="trendWeightedF1Title">政务审校标准下的加权F1</h4><div class="chart" id="trendWeightedF1"></div></div>
+            <div class="metric-pair-side">
+              <div class="mini-panel"><h4 id="trendWeightedPrecisionTitle">加权F1对应准确率</h4><div class="chart" id="trendWeightedPrecision"></div></div>
+              <div class="mini-panel"><h4 id="trendWeightedRecallTitle">加权F1对应召回率</h4><div class="chart" id="trendWeightedRecall"></div></div>
+            </div>
+          </div>
+        </div>
       </article>
       <article class="subblock">
         <h3 id="trendDimsTitle">五维能力变化</h3>
@@ -107,6 +144,13 @@ const rawF1={
 '方寸':{F1:[.1696498054,.4892579888,null,.6035472757]},
 '方正':{F1:[.2285345384,null,null,.4647131655]},
 'DeepSeek V4 Flash 0731':{F1:[null,null,null,.6371569094]}
+};
+const rawOverallMetrics={
+'金山私网':{准确率:[.506543075245365,.623076923076923,.725731242051717,.760207869339272],召回率:[.494675186368477,.518815052041633,.686172344689379,.724699221514508]},
+'金山公网':{准确率:[.747586206896552,null,null,.761033615367025],召回率:[.577209797657082,null,null,.785090823307384]},
+'方寸':{准确率:[.165402124430956,.445577112791845,null,.657309616453585],召回率:[.174121405750799,.542433947157726,null,.55791460250059]},
+'方正':{准确率:[.191765980498375,null,null,.557425742574257],召回率:[.282747603833866,null,null,.398443029016277]},
+'DeepSeek V4 Flash 0731':{准确率:[null,null,null,.972868217054264],召回率:[null,null,null,.473696626562869]}
 };
 const overall={
 '金山私网':{F1:[.4102766,.4953532,.6929135,.6753650],准确率:[.5213064,.6021446,.7359853,.7527377],召回率:[.3822462,.4347101,.6650205,.6507415]},
@@ -196,9 +240,16 @@ function dimPanel(title,series,palette,labels=months){return '<div class="mini-p
 function populateSelect(id,values,selected){$(id).innerHTML=values.map(v=>'<option value="'+v+'">'+(typeof v==='number'?months[v]:v)+'</option>').join('');$(id).value=selected}
 function renderCompare(){
   const mi=+$('compareMonth').value;
-  const compareSets=[['compareOverallF1','整体F1',rawF1],['compareWeightedF1','政务审校标准加权F1',overall],['comparePrecision','准确率',overall],['compareRecall','召回率',overall]];
-  compareSets.forEach(([id,key,source])=>{
-    const items=products.map(p=>({name:p,value:source[p][(key==='整体F1'||key==='政务审校标准加权F1')?'F1':key][mi]})).filter(x=>x.value!=null).sort((a,b)=>b.value-a.value);
+  const compareSets=[
+    ['compareOverallF1','F1',rawF1],
+    ['compareOverallPrecision','准确率',rawOverallMetrics],
+    ['compareOverallRecall','召回率',rawOverallMetrics],
+    ['compareWeightedF1','F1',overall],
+    ['compareWeightedPrecision','准确率',overall],
+    ['compareWeightedRecall','召回率',overall]
+  ];
+  compareSets.forEach(([id,field,source])=>{
+    const items=products.map(p=>({name:p,value:source[p][field][mi]})).filter(x=>x.value!=null).sort((a,b)=>b.value-a.value);
     $(id).innerHTML=hbarSvg(items,colors);
   });
   $('compareLegend').innerHTML=products.map(p=>'<span><i class="swatch" style="background:'+colors[p]+'"></i>'+p+'</span>').join('');
@@ -207,8 +258,18 @@ function renderCompare(){
 function renderTrend(){
   const p=$('trendProduct').value;
   $('trendOverallTitle').textContent=p+'整体指标变化';
-  const trendSeries={F1:rawF1[p].F1,加权F1:overall[p].F1,准确率:overall[p].准确率,召回率:overall[p].召回率};
-  $('trendOverall').innerHTML=lineSvg(trendSeries,{F1:'#1f77b4',加权F1:'#6956c9',准确率:'#d62728',召回率:'#2ca02c'},months);
+  $('trendOverallF1Title').textContent=p+'｜整体F1';
+  $('trendOverallPrecisionTitle').textContent=p+'｜整体F1对应准确率';
+  $('trendOverallRecallTitle').textContent=p+'｜整体F1对应召回率';
+  $('trendWeightedF1Title').textContent=p+'｜政务审校标准下的加权F1';
+  $('trendWeightedPrecisionTitle').textContent=p+'｜加权F1对应准确率';
+  $('trendWeightedRecallTitle').textContent=p+'｜加权F1对应召回率';
+  $('trendOverallF1').innerHTML=lineSvg({'整体F1':rawF1[p].F1},{'整体F1':'#1f77b4'},months);
+  $('trendOverallPrecision').innerHTML=lineSvg({'整体F1对应准确率':rawOverallMetrics[p].准确率},{'整体F1对应准确率':'#d62728'},months);
+  $('trendOverallRecall').innerHTML=lineSvg({'整体F1对应召回率':rawOverallMetrics[p].召回率},{'整体F1对应召回率':'#2ca02c'},months);
+  $('trendWeightedF1').innerHTML=lineSvg({'加权F1':overall[p].F1},{'加权F1':'#6956c9'},months);
+  $('trendWeightedPrecision').innerHTML=lineSvg({'加权F1对应准确率':overall[p].准确率},{'加权F1对应准确率':'#d62728'},months);
+  $('trendWeightedRecall').innerHTML=lineSvg({'加权F1对应召回率':overall[p].召回率},{'加权F1对应召回率':'#2ca02c'},months);
   $('trendDimsTitle').textContent=p+'五维能力变化';
   const series={};dims.forEach(d=>series[d]=dimensions[p][d]);
   $('trendDims').innerHTML=dims.map(d=>{const one={};one[d]=dimensions[p][d];const palette={};palette[d]=dimColors[d];return dimPanel(d+' F1',one,palette)}).join('');
@@ -223,7 +284,7 @@ function renderDetail(){
   $('detailDimsChart').innerHTML=hbarSvg(dims.map(d=>({name:d,value:dimensions[p][d][mi]})),dimColors);
   $('detailTableTitle').textContent=p+'｜'+months[mi]+'指标明细';
   let h='<thead><tr><th>指标/维度</th><th>F1</th><th>准确率</th><th>召回率</th></tr></thead><tbody>';
-  h+='<tr><td>整体F1</td><td>'+pct(rawF1[p].F1[mi])+'</td><td>'+pct(overall[p].准确率[mi])+'</td><td>'+pct(overall[p].召回率[mi])+'</td></tr>';
+  h+='<tr><td>整体F1</td><td>'+pct(rawF1[p].F1[mi])+'</td><td>'+pct(rawOverallMetrics[p].准确率[mi])+'</td><td>'+pct(rawOverallMetrics[p].召回率[mi])+'</td></tr>';
   h+='<tr><td>政务审校标准加权F1</td><td>'+pct(overall[p].F1[mi])+'</td><td>'+pct(overall[p].准确率[mi])+'</td><td>'+pct(overall[p].召回率[mi])+'</td></tr>';
   dims.forEach(d=>{const m=dimensionsMetrics[p][d];h+='<tr><td>'+d+'</td><td>'+pct(m.F1[mi])+'</td><td>'+pct(m.准确率[mi])+'</td><td>'+pct(m.召回率[mi])+'</td></tr>'});
   h+='</tbody>'; $('detailTable').innerHTML=h;
