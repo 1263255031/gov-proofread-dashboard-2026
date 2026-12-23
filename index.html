@@ -15,6 +15,7 @@
 .data-table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}.table-wrap{overflow:auto}.data-table th,.data-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table th{background:#f4f8fd;color:#48627e}.data-table tr:hover{background:#f8fbff}.data-table tr.selected-row{background:#eef6ff;font-weight:700}.note{background:#fff9e8;border:1px solid #f5d98a;color:#765400;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:14px;margin-top:22px}
 @media(max-width:1050px){.mini-grid{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:1fr}#compareDims,#trendDims{grid-template-columns:repeat(2,1fr)}#compareDims .mini-panel,#trendDims .mini-panel,#compareDims .mini-panel:nth-child(n+4),#trendDims .mini-panel:nth-child(n+4){grid-column:span 1}}@media(max-width:700px){.wrap{padding:14px}.hero{padding:22px;display:block}.hero h1{font-size:25px}.hero .stamp{text-align:left;margin-top:12px}.metric-grid,.cards,.mini-grid,#compareDims,#trendDims{grid-template-columns:1fr}.chart svg{min-width:460px}}
 #compareDims,#trendDims{grid-template-columns:repeat(6,1fr)}#compareDims .mini-panel,#trendDims .mini-panel{grid-column:span 2}#compareDims .mini-panel:nth-child(n+4),#trendDims .mini-panel:nth-child(n+4){grid-column:span 3}
+.inner-tabs{display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap}.inner-tab-btn{border:1px solid #cbd7e6;background:#fff;color:#48627e;border-radius:10px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer}.inner-tab-btn.active{background:#eaf3ff;color:#175b9d;border-color:#6da8dc}.inner-panel{display:none}.inner-panel.active{display:block}
 .tabs{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}.tab-btn{border:1px solid #cbd7e6;background:#fff;color:#48627e;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(35,60,100,.05)}.tab-btn:hover{border-color:#7aa7d8;color:#174f8b}.tab-btn.active{background:#1f5fa9;color:#fff;border-color:#1f5fa9}.tab-panel{display:none}.tab-panel.active{display:block}
 </style>
 </head>
@@ -50,32 +51,41 @@
 
   <section class="block tab-panel" id="trendBlock">
     <h2>二、产品趋势与单月能力明细</h2>
-    <div class="section-toolbar"><label>选择产品</label><select id="trendProduct"></select><label>选择月份</label><select id="trendMonth"></select></div>
-    <article class="subblock">
-      <h3 id="trendOverallTitle">整体三指标变化</h3>
-      <div class="hint">查看所选产品9—12月的整体F1、政务审校标准下的加权F1、准确率和召回率。</div>
-      <div class="chart" id="trendOverall"></div>
-      <div class="legend"><span><i class="swatch" style="background:#1f77b4"></i>整体F1</span><span><i class="swatch" style="background:#6956c9"></i>政务审校标准加权F1</span><span><i class="swatch" style="background:#d62728"></i>准确率</span><span><i class="swatch" style="background:#2ca02c"></i>召回率</span></div>
-    </article>
-    <article class="subblock">
-      <h3 id="trendDimsTitle">五维能力变化</h3>
-      <div class="hint">每个维度单独成图，用于观察所选产品的阶段性变化。数值请将鼠标悬停在数据点上查看。</div>
-      <div class="mini-grid" id="trendDims"></div>
-    </article>
-    <article class="subblock">
-      <h3 id="detailTitle">当前产品核心指标</h3>
-      <div class="cards" id="detailCards"></div>
-    </article>
-    <article class="subblock">
-      <h3 id="detailDimsTitle">当前月份五维F1</h3>
-      <div class="hint">单月数据使用横向柱状图展示，便于查看所选产品五个维度的当前水平。</div>
-      <div class="chart" id="detailDimsChart"></div>
-    </article>
-    <article class="subblock">
-      <h3 id="detailTableTitle">当前月份全产品数值明细</h3>
-      <div class="hint">数值直接来自主表，百分比显示保留两位小数。</div>
-      <div class="table-wrap"><table class="data-table" id="detailTable"></table></div>
-    </article>
+    <div class="inner-tabs" aria-label="趋势与明细子页签">
+      <button class="inner-tab-btn active" data-subtab="trendSubBlock">产品趋势变化</button>
+      <button class="inner-tab-btn" data-subtab="detailSubBlock">产品能力明细</button>
+    </div>
+    <section class="inner-panel active" id="trendSubBlock">
+      <div class="section-toolbar"><label>选择产品</label><select id="trendProduct"></select></div>
+      <article class="subblock">
+        <h3 id="trendOverallTitle">整体三指标变化</h3>
+        <div class="hint">查看所选产品9—12月的整体F1、政务审校标准下的加权F1、准确率和召回率。</div>
+        <div class="chart" id="trendOverall"></div>
+        <div class="legend"><span><i class="swatch" style="background:#1f77b4"></i>整体F1</span><span><i class="swatch" style="background:#6956c9"></i>政务审校标准加权F1</span><span><i class="swatch" style="background:#d62728"></i>准确率</span><span><i class="swatch" style="background:#2ca02c"></i>召回率</span></div>
+      </article>
+      <article class="subblock">
+        <h3 id="trendDimsTitle">五维能力变化</h3>
+        <div class="hint">每个维度单独成图，用于观察所选产品的阶段性变化。数值请将鼠标悬停在数据点上查看。</div>
+        <div class="mini-grid" id="trendDims"></div>
+      </article>
+    </section>
+    <section class="inner-panel" id="detailSubBlock">
+      <div class="section-toolbar"><label>选择产品</label><select id="detailProduct"></select><label>选择月份</label><select id="detailMonth"></select></div>
+      <article class="subblock">
+        <h3 id="detailTitle">当前产品核心指标</h3>
+        <div class="cards" id="detailCards"></div>
+      </article>
+      <article class="subblock">
+        <h3 id="detailDimsTitle">当前月份五维F1</h3>
+        <div class="hint">单月数据使用横向柱状图展示，便于查看所选产品五个维度的当前水平。</div>
+        <div class="chart" id="detailDimsChart"></div>
+      </article>
+      <article class="subblock">
+        <h3 id="detailTableTitle">当前月份全产品数值明细</h3>
+        <div class="hint">数值直接来自主表，百分比显示保留两位小数。</div>
+        <div class="table-wrap"><table class="data-table" id="detailTable"></table></div>
+      </article>
+    </section>
   </section>
 
   <div class="note"><b>口径提示</b>　当前页面沿用主表数据和现有加权口径。部分产品在部分月份缺失，图表按真实数据留空，不补点、不外推。各月评测集与版本可能存在差异，跨月份比较用于观察阶段性变化。</div>
@@ -163,7 +173,7 @@ function renderTrend(){
   renderDetail();
 }
 function renderDetail(){
-  const p=$('trendProduct').value,mi=+$('trendMonth').value;
+  const p=$('detailProduct').value,mi=+$('detailMonth').value;
   $('detailTitle').textContent=p+'｜'+months[mi]+'核心指标';
   const metrics=[['整体F1',rawF1[p].F1[mi],'#1f77b4'],['政务审校标准加权F1',overall[p].F1[mi],'#6956c9'],['准确率',overall[p].准确率[mi],'#d62728'],['召回率',overall[p].召回率[mi],'#2ca02c']];
   $('detailCards').innerHTML=metrics.map(([name,value,color])=>'<div class="card"><div class="name">'+p+'</div><div class="big" style="color:'+color+'">'+pct(value)+'</div><div class="sub">'+months[mi]+name+'</div></div>').join('');
@@ -175,10 +185,13 @@ function renderDetail(){
 }
 populateSelect('compareMonth',[0,1,2,3],3);
 populateSelect('trendProduct',products,products[0]);
-populateSelect('trendMonth',[0,1,2,3],3);
+populateSelect('detailProduct',products,products[0]);
+populateSelect('detailMonth',[0,1,2,3],3);
 $('compareMonth').addEventListener('change',renderCompare);
 $('trendProduct').addEventListener('change',renderTrend);
-$('trendMonth').addEventListener('change',renderDetail);
+$('detailProduct').addEventListener('change',renderDetail);
+$('detailMonth').addEventListener('change',renderDetail);
+document.querySelectorAll('.inner-tab-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.inner-tab-btn').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.inner-panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.subtab));}));
 renderCompare();renderTrend();renderDetail();
 </script>
 </body>
