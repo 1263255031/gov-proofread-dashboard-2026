@@ -29,6 +29,17 @@
   .metric-pair> .mini-panel:first-child .chart{flex:1;display:flex;align-items:stretch}
   .metric-pair> .mini-panel:first-child .chart svg{height:100%}
 }
+
+/* Keep the six overall comparison charts readable. Each metric group gets a full row,
+   while the five-dimension panels retain their existing responsive layout. */
+#compareOverallBlock .metric-pairs{grid-template-columns:1fr;gap:20px}
+#compareOverallBlock .metric-pair{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+#compareOverallBlock .metric-pair-side{gap:20px}
+#compareOverallBlock .metric-pair .mini-panel{padding:18px}
+#compareOverallBlock .metric-pair .mini-panel h4{font-size:19px;margin-bottom:10px}
+@media(max-width:700px){
+  #compareOverallBlock .metric-pair{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -42,7 +53,7 @@
 
   <section class="block tab-panel active" id="compareBlock">
     <h2>一、竞品效果比对</h2>
-    <article class="subblock">
+    <article class="subblock" id="compareOverallBlock">
       <h3>1. 同月总体指标对比</h3>
       <div class="hint">
         <div>选择月份后，对比各产品的：</div>
@@ -263,7 +274,7 @@ function renderCompare(){
   ];
   compareSets.forEach(([id,field,source])=>{
     const items=products.map(p=>({name:p,value:source[p][field][mi]})).filter(x=>x.value!=null).sort((a,b)=>b.value-a.value);
-    $(id).innerHTML=hbarSvg(items,colors);
+    $(id).innerHTML=hbarSvg(items,colors,700);
   });
   $('compareLegend').innerHTML=products.map(p=>'<span><i class="swatch" style="background:'+colors[p]+'"></i>'+p+'</span>').join('');
   const compareDimPanels=[];
