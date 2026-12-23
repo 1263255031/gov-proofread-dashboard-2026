@@ -272,11 +272,11 @@ function lineSvg(series, palette, labels, width=900, height=320, tooltipMeta=nul
   return s+'</svg>';
 }
 
-function hbarSvg(items,palette,width=900,dimension=null,month=null){
+function hbarSvg(items,palette,width=900,dimension=null,month=null,product=null){
   const row=48, left=190, right=width-28, top=22, bottom=top+items.length*row, height=bottom+42;
   let s='<svg viewBox="0 0 '+width+' '+height+'" role="img">';
   [0,25,50,75,100].forEach(p=>{const x=left+(right-left)*p/100;s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bottom+'" stroke="#e5edf6"/><text x="'+x+'" y="'+(bottom+22)+'" text-anchor="middle" font-size="12" fill="#64748b">'+p+'%</text>'});
-  items.forEach((it,i)=>{const y=top+i*row+8;const value=it.value;const barW=value==null?0:(right-left)*value;const color=palette[it.name]||'#1f77b4';s+='<text x="'+(left-12)+'" y="'+(y+18)+'" text-anchor="end" font-size="13" fill="#475569">'+it.name+'</text>';if(value!=null){const title=dimension?'产品：'+it.name+'&#10;月份：'+(month||'')+'&#10;维度：'+dimension+'&#10;数值：'+pct(value):'产品：'+it.name+'&#10;月份：'+(month||'')+'&#10;数值：'+pct(value);s+='<rect x="'+left+'" y="'+y+'" width="'+barW+'" height="28" rx="7" fill="'+color+'"><title>'+title+'</title></rect><text x="'+(left+barW+8)+'" y="'+(y+19)+'" font-size="12" font-weight="700" fill="'+color+'">'+pct(value)+'</text>';}else s+='<text x="'+(left+8)+'" y="'+(y+19)+'" font-size="12" fill="#94a3b8">—</text>'});
+  items.forEach((it,i)=>{const y=top+i*row+8;const value=it.value;const barW=value==null?0:(right-left)*value;const color=palette[it.name]||'#1f77b4';s+='<text x="'+(left-12)+'" y="'+(y+18)+'" text-anchor="end" font-size="13" fill="#475569">'+it.name+'</text>';if(value!=null){const title=product?'产品：'+product+'&#10;月份：'+(month||'')+'&#10;维度：'+it.name+'（'+dimension+'）&#10;数值：'+pct(value):dimension?'产品：'+it.name+'&#10;月份：'+(month||'')+'&#10;维度：'+dimension+'&#10;数值：'+pct(value):'产品：'+it.name+'&#10;月份：'+(month||'')+'&#10;数值：'+pct(value);s+='<rect x="'+left+'" y="'+y+'" width="'+barW+'" height="28" rx="7" fill="'+color+'"><title>'+title+'</title></rect><text x="'+(left+barW+8)+'" y="'+(y+19)+'" font-size="12" font-weight="700" fill="'+color+'">'+pct(value)+'</text>';}else s+='<text x="'+(left+8)+'" y="'+(y+19)+'" font-size="12" fill="#94a3b8">—</text>'});
   return s+'</svg>';
 }
 
@@ -346,7 +346,7 @@ function renderDetail(){
   $('detailDimsTitle').textContent=p+'｜'+months[mi]+'五维能力（F1 / 准确率 / 召回率）';
   $('detailDimsChart').innerHTML=dimensionMetricSpecs.map(([label,key])=>{
     const items=dims.map(d=>({name:d,value:dimensionsMetrics[p][d][key][mi]}));
-    return '<div class="mini-panel"><h4>'+label+'</h4><div class="chart">'+hbarSvg(items,dimColors,900,label,months[mi])+'</div></div>';
+    return '<div class="mini-panel"><h4>'+label+'</h4><div class="chart">'+hbarSvg(items,dimColors,900,label,months[mi],p)+'</div></div>';
   }).join('');
   $('detailTableTitle').textContent=p+'｜'+months[mi]+'指标明细';
   let h='<thead><tr><th>指标/维度</th><th>F1</th><th>准确率</th><th>召回率</th></tr></thead><tbody>';
