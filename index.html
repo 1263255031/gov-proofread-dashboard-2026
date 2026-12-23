@@ -77,10 +77,10 @@
         <div>选择月份后，对比各产品的：</div>
         <div>• 整体 F1，以及对应的准确率、召回率</div>
         <div>• 政务审校标准下的加权 F1，以及对应的准确率、召回率</div>
-        <div>• 准确率（Precision）= 正报数 ÷（正报数 + 误报数）</div>
-        <div>• 召回率（Recall）= 正报数 ÷（正报数 + 漏报数）</div>
-        <div>• F1 = 2 × 准确率 × 召回率 ÷（准确率 + 召回率）</div>
-        <div>缺失数据不补点。</div>
+        <div>• 整体准确率（Precision）= 正报数 ÷（正报数 + 误报数）</div>
+        <div>• 整体召回率（Recall）= 正报数 ÷（正报数 + 漏报数）</div>
+        <div>• 整体 F1 = 2 × 整体准确率 × 整体召回率 ÷（整体准确率 + 整体召回率）</div>
+        <div>• 政务审校标准加权 F1 =（政务知识 F1 × 15% + 政治安全 F1 × 10% + 内容逻辑 F1 × 20% + 时效审查 F1 × 10% + 事实核查 F1 × 15%）÷ 0.7</div>
       </div>
       <div class="section-toolbar"><label>选择月份</label><select id="compareMonth"></select></div>
       <div class="metric-pairs">
@@ -122,7 +122,10 @@
           <div>查看所选产品 9—12 月的两套整体指标：</div>
           <div>• 整体 F1，以及对应的准确率、召回率</div>
           <div>• 政务审校标准下的加权 F1，以及对应的准确率、召回率</div>
-          <div>缺失数据不补点。</div>
+          <div>• 整体准确率（Precision）= 正报数 ÷（正报数 + 误报数）</div>
+          <div>• 整体召回率（Recall）= 正报数 ÷（正报数 + 漏报数）</div>
+          <div>• 整体 F1 = 2 × 整体准确率 × 整体召回率 ÷（整体准确率 + 整体召回率）</div>
+          <div>• 政务审校标准加权 F1 =（政务知识 F1 × 15% + 政治安全 F1 × 10% + 内容逻辑 F1 × 20% + 时效审查 F1 × 10% + 事实核查 F1 × 15%）÷ 0.7</div>
         </div>
         <div class="metric-pairs">
           <div class="metric-pair">
@@ -168,7 +171,6 @@
     </section>
   </section>
 
-  <div class="note"><b>口径提示</b>　当前页面沿用主表数据和现有加权口径。部分产品在部分月份缺失，图表按真实数据留空，不补点、不外推。各月评测集与版本可能存在差异，跨月份比较用于观察阶段性变化。</div>
 </main>
 
 <script>
